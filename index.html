@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>happiness over the luck</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --ink:#111;
+      --btn:#e6e6e6;
+      --card1:#F9DD96;
+      --card2:#7C87C8;
+      --card3:#F4C6BE;
+      --card4:#D16C86;
+      --card5:#C8D48E;
+      --gray:#E5E5E5;
+      --shadow:0 1px 0 rgba(0,0,0,.08), 0 8px 30px rgba(0,0,0,.06);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--ink);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+
+    h1{
+      font-size:clamp(40px, 8vw, 96px);
+      font-weight:400;
+      margin:0 0 40px 0;
+    }
+
+    #btn-click{
+      padding:14px 42px;
+      border:none;
+      border-radius:12px;
+      background:var(--btn);
+      font-size:clamp(18px, 2.5vw, 24px);
+      cursor:pointer;
+      transition:filter .2s;
+    }
+    #btn-click:hover{filter:brightness(.95);}
+    #nav-archive{
+      position:fixed;
+      right:24px;
+      bottom:20px;
+      color:#666;
+      font-size:16px;
+      text-decoration:none;
+    }
+
+    #card-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));
+      gap:24px;
+      max-width:960px;
+      margin-top:50px;
+      width:100%;
+      padding:0 40px;
+    }
+
+    .card{
+      height:180px;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:14px;
+      font-weight:700;
+      font-size:14px;
+      line-height:1.2;
+      box-shadow:var(--shadow);
+      opacity:0;
+      transform:translateY(10px);
+      animation:fadeIn .4s ease forwards;
+    }
+    @keyframes fadeIn{
+      to{opacity:1; transform:none;}
+    }
+    .color1{background:var(--card1);}
+    .color2{background:var(--card2);color:#fff;}
+    .color3{background:var(--card3);}
+    .color4{background:var(--card4);color:#fff;}
+    .color5{background:var(--card5);}
+  </style>
+</head>
+<body>
+  <h1>HAPPINESS<br>OVER THE LUCK</h1>
+  <button id="btn-click" type="button">click</button>
+  <a href="archive.html" id="nav-archive">archive ></a>
+
+  <section id="card-container"></section>
+
+  <script>
+    const TIPS = [
+      "Take a 10-minute walk while listening to your favorite song",
+      "Enjoy a warm bath",
+      "Write down three things you are grateful for",
+      "Sit by a window and look at the sky for 5 minutes",
+      "Drink a glass of water slowly",
+      "Tidy up a small corner of your room",
+      "Take 10 deep breaths",
+      "Send a quick message to a friend",
+      "Do five simple stretches",
+      "Open the window and breathe fresh air",
+      "Turn off alarms and rest your eyes for 3 minutes",
+      "Write down one small goal for tomorrow",
+      "Eat your favorite fruit",
+      "Write down one nice thing you heard today",
+      "Say one kind thing to yourself",
+      "Take a photo during a short walk",
+      "Watch a short video you like",
+      "Read one page of a book",
+      "Drink a cup of warm tea",
+      "Record your mood today with one emoji"
+    ];
+
+    const LS_KEY = 'hol_archive_v1';
+    const colors = ['color1','color2','color3','color4','color5'];
+
+    // localStorage 비우기 함수
+    function clearArchive(){
+      localStorage.setItem(LS_KEY, JSON.stringify([]));
+    }
+
+    function saveArchive(items){
+      localStorage.setItem(LS_KEY, JSON.stringify(items));
+    }
+
+    function addToArchive(text){
+      const items = [{ text, ts: new Date().toISOString() }];
+      saveArchive(items); // 이전거 무시하고 새로 저장
+    }
+
+    function pickRandom(){
+      return TIPS[Math.floor(Math.random() * TIPS.length)];
+    }
+
+    const container = document.getElementById('card-container');
+    const button = document.getElementById('btn-click');
+
+    button.addEventListener('click',()=>{
+      clearArchive(); // 클릭 시 기존 기록 전체 삭제
+      container.innerHTML = ''; // 화면 카드도 초기화
+
+      const text = pickRandom();
+      addToArchive(text);
+
+      const card = document.createElement('div');
+      card.className = 'card ' + colors[Math.floor(Math.random()*colors.length)];
+      card.textContent = text;
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>
