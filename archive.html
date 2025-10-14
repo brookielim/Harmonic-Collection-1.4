@@ -6,11 +6,11 @@
   <title>archive</title>
   <style>
     :root{
-      --card1:#F9DD96;  /* pastel yellow */
-      --card2:#7C87C8;  /* periwinkle */
-      --card3:#F4C6BE;  /* peach */
-      --card4:#D16C86;  /* rose */
-      --card5:#C8D48E;  /* olive */
+      --card1:#F9DD96; 
+      --card2:#7C87C8; 
+      --card3:#F4C6BE;  
+      --card4:#D16C86;  
+      --card5:#C8D48E; 
       --placeholder:#E3E3E3;
       --radius:18px;
       --shadow:0 1px 0 rgba(0,0,0,.08), 0 8px 30px rgba(0,0,0,.06);
@@ -35,7 +35,6 @@
     }
     #btn-clear:hover{background:#f3f3f3}
 
-    /* Grid */
     #grid{
       max-width:1100px; margin-top:10px;
       display:grid; gap:28px;
@@ -56,7 +55,6 @@
     .c4{background:var(--card4); color:#fff;}
     .c5{background:var(--card5); color:#2f3a0f;}
 
-    /* 작은 안내 문구 스타일 */
     #empty-hint{color:#777; margin-top:8px; font-size:14px;}
   </style>
 </head>
@@ -73,7 +71,7 @@
 
   <script>
     const LS_KEY = 'hol_archive_v1';
-    const MAX_SLOTS = 10; // 5x2 레이아웃. 원하면 15, 20 등으로 변경
+    const MAX_SLOTS = 10; 
 
     function loadArchive(){
       try{
@@ -90,7 +88,7 @@
       const items = loadArchive();
       const n = Math.min(items.length, MAX_SLOTS);
 
-      // 먼저 채워진 카드 n개 생성 (왼쪽부터)
+
       const filled = Array.from({length:n}, (_,i)=>{
         const div = document.createElement('div');
         div.className = 'card ' + colors[i % colors.length];
@@ -98,7 +96,6 @@
         return div;
       });
 
-      // 남은 슬롯은 placeholder로
       const placeholders = Array.from({length: Math.max(0, MAX_SLOTS - n)}, ()=>{
         const div = document.createElement('div');
         div.className = 'card placeholder';
@@ -107,7 +104,6 @@
 
       grid.replaceChildren(...filled, ...placeholders);
 
-      // 안내 문구
       const hint = document.getElementById('empty-hint');
       hint.textContent = items.length === 0 ? 'No saved tips yet — come back after clicking on the home page.' : '';
     }
