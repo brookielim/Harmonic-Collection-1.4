@@ -127,7 +127,6 @@
     const LS_KEY = 'hol_archive_v1';
     const colors = ['color1','color2','color3','color4','color5'];
 
-    // localStorage 비우기 함수
     function clearArchive(){
       localStorage.setItem(LS_KEY, JSON.stringify([]));
     }
@@ -138,7 +137,7 @@
 
     function addToArchive(text){
       const items = [{ text, ts: new Date().toISOString() }];
-      saveArchive(items); // 이전거 무시하고 새로 저장
+      saveArchive(items); 
     }
 
     function pickRandom(){
@@ -149,8 +148,8 @@
     const button = document.getElementById('btn-click');
 
     button.addEventListener('click',()=>{
-      clearArchive(); // 클릭 시 기존 기록 전체 삭제
-      container.innerHTML = ''; // 화면 카드도 초기화
+      clearArchive(); 
+      container.innerHTML = ''; 
 
       const text = pickRandom();
       addToArchive(text);
